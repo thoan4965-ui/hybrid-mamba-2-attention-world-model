@@ -115,8 +115,12 @@ def run(cfg):
     if dataset_name in task_map:
         ensure_dataset(task_map[dataset_name])
     cache_dir = os.environ.get("LOCAL_DATASET_DIR", None)
+    load_kwargs = dict(dataset_cfg)
+    if dataset_name.endswith((".h5", ".hdf5")):
+        # stable_worldmodel mới yêu cầu chỉ rõ format cho file HDF5.
+        load_kwargs.setdefault("format", "h5")
     dataset = swm.data.load_dataset(
-        dataset_name, transform=None, cache_dir=cache_dir, **dataset_cfg
+        dataset_name, transform=None, cache_dir=cache_dir, **load_kwargs
     )
 
     # Chia theo episode trước khi tính normalizer để tránh rò rỉ train/val.
