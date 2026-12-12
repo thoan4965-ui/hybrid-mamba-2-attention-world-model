@@ -35,7 +35,7 @@ def get_column_stats(dataset, source: str, indices=None):
     col_data = dataset.get_col_data(source)
     if indices is not None:
         col_data = np.asarray(col_data)[np.asarray(indices)]
-    data = torch.from_numpy(np.array(col_data))
+    data = torch.from_numpy(np.array(col_data)).float()
     data = data[~torch.isnan(data).any(dim=1)]
     if data.numel() == 0:
         raise ValueError(f"Không có dữ liệu hợp lệ cho cột {source!r}")
