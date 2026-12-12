@@ -1,0 +1,15 @@
+dataset:
+  # 16 = 5*3 + 1: 5 nhóm 3 khung + 1 frame đích.
+  # Kiểm tra độ dài episode trước khi tăng; với frameskip=5 cần episode >= 80 bước.
+  num_steps: 16
+  frameskip: 5
+  name: pusht_expert_train.h5
+  keys_to_load:
+    - pixels
+    - action
+    - proprio
+    - state
+  keys_to_cache:
+    - action
+    - proprio
+    - state

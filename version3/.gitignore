@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Dữ liệu lớn
+*.h5
+*.hdf5
+*.lance
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+data/sim/*
+data/robot/raw/*
+data/robot/processed/*
+!data/**/README.md
+
+# Checkpoint và log lớn
+experiments/checkpoints/*
+experiments/**/logs/*.log
+!experiments/**/README.md
+
+# Media lớn
+*.mp4
+*.mov
+*.avi
+assets/videos_raw/*
+!assets/**/README.md
+
+# Build tạm
+report/output/*.pdf
+report/output/*.docx
+report/*.html
+report/build/__pycache__/
+
+# Archive báo cáo cũ (giữ local, không commit — ~15 MB)
+archive/old_report/
+
+# Fast-LeWM clone có .git riêng; giữ local, không commit gitlink
+code/baselines/fast-lewm/
+
+# Hệ điều hành
+Thumbs.db
+.DS_Store
+desktop.ini

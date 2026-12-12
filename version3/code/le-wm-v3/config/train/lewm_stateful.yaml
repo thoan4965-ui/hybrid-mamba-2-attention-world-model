@@ -1,0 +1,46 @@
+defaults:
+  - _self_
+  - launcher: local
+  - data: pusht_stateful
+  - model: mamba2_stateful
+
+output_model_name: lewm_stateful
+subdir: ${hydra:job.id}
+
+num_workers: 8
+train_split: 0.9
+seed: 3072
+img_size: 224
+embed_dim: 192
+history_size: 3
+stateful: true
+chunk_size: 3
+
+trainer:
+  max_epochs: 10
+  devices: auto
+  accelerator: gpu
+  precision: bf16
+  gradient_clip_val: 1.0
+
+loader:
+  # Segment dài gấp ~5 lần nên giảm batch cho vừa VRAM.
+  batch_size: 32
+  num_workers: ${num_workers}
+  persistent_workers: True
+  prefetch_factor: 6
+  pin_memory: True
+
+optimizer:
+  type: AdamW
+  lr: 5e-5
+  weight_decay: 1e-3
+
+num_preds: 1
+
+loss:
+  sigreg:
+    weight: 0.09
+    kwargs:
+      knots: 17
+      num_proj: 1024
