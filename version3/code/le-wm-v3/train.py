@@ -117,8 +117,8 @@ def run(cfg):
     cache_dir = os.environ.get("LOCAL_DATASET_DIR", None)
     load_kwargs = dict(dataset_cfg)
     if dataset_name.endswith((".h5", ".hdf5")):
-        # stable_worldmodel mới yêu cầu chỉ rõ format cho file HDF5.
-        load_kwargs.setdefault("format", "h5")
+        # stable_worldmodel mới đăng ký format tên "hdf5" (không phải "h5").
+        load_kwargs.setdefault("format", "hdf5")
     dataset = swm.data.load_dataset(
         dataset_name, transform=None, cache_dir=cache_dir, **load_kwargs
     )
