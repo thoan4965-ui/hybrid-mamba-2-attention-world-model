@@ -48,7 +48,9 @@ Chi tiết từng thư mục xem trong `README.md` của thư mục đó (nếu 
 - [x] Tạo khung báo cáo, bảng thuật ngữ, tài liệu tham khảo
 - [x] Tạo checklist media: `docs/01_ke_hoach/checklist_media.md`
 - [x] Phase 1a: sửa code B1–B8 + test skeleton
-- [ ] Phase 1b: chạy test trên môi trường có torch/mamba
+- [x] Phase 1b: 10 unit tests pass trên Colab
+- [x] Smoke A (AR) pass trên Colab T4; xem `code/le-wm-v3/SMOKE_REPORT.md`
+- [ ] Smoke B/C: chờ môi trường có `mamba_ssm` (Vast/RunPod)
 - [ ] Phase 2: mô phỏng A/B/C
 - [ ] Phase 3: robot + dữ liệu
 - [ ] Phase 4: huấn luyện trên robot
