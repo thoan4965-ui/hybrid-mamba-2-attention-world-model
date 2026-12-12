@@ -82,7 +82,7 @@ class SaveCkptCallback(Callback):
         cache_home = os.environ.get("STABLEWM_HOME", str(Path.home() / ".stable_worldmodel"))
         src = Path(f"{cache_home}/checkpoints/{self.run_name}/weights_epoch_{epoch}.pt")
         dst = self.run_dir / f"weights_epoch_{epoch}.pt"
-        if src.exists():
+        if src.exists() and src.resolve() != dst.resolve():
             shutil.copy2(str(src), str(dst))
         self._upload_to_hf(epoch)
 
